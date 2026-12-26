@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKILL SPROUT</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9; /* Light background to match the site's theme */
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar container */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; 
+      background-color: #FFDE59;  /* Light yellow */
+      padding: 5px 15px; /* Reduced padding for a smaller header */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Logo */
+    .navbar .logo img {
+      height: 50px; /* Reduced logo size for a less prominent header */
+      width: 50px;
+      border-radius: 50%; /* Optional: make logo circular */
+    }
+
+    /* Menu links */
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      margin-left: 30px; /* Slightly reduced margin for compactness */
+      margin: 0;
+    }
+
+    .navbar ul li {
+      position: relative;
+      padding: 0 30px; /* Slightly reduced padding between menu items */
+    }
+
+    /* Vertical separator */
+    .navbar ul li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 20px; /* Shorter separator for better look */
+      width: 2px;
+      background-color: black;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #0073e6;
+    }
+
+    .navbar .login-btn {
+      margin-left: auto;
+      margin-right: 30px;
+    }
+
+    .login-btn a {
+      margin-left: auto;
+      background-color: white;
+      color: #f57c00;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    
+    .login-btn a:hover {
+      background-color: #FFDE59;
+    }
+    
+    /* Search box (uncomment if needed) */
+    .navbar .search-box input {
+      padding: 5px 10px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      margin-left: auto; /* Push to the right */
+    }
+
+    /* Home Image Section */
+    .homeimg {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .homeimg img {
+      height: 600px;
+      width: 100%;
+      object-fit: cover; /* Ensures image covers without distortion */
+      display: block;
+    }
+
+    /* Interactive Circle Section */
+    .interactive-section {
+      background: linear-gradient(135deg, #e6deb0 0%, #f8d856 100%); /* Light gradient */
+      padding: 60px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px; /* Ensures section has height */
+    }
+
+    .circle-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      transition: all 0.6s ease;
+    }
+
+    .circle {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #849669, #B5C99A); /* Keep vibrant for contrast */
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      z-index: 10;
+      overflow: hidden;
+      transition: all 0.6s ease;
+    }
+
+    .circle:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .circle-image {
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      transition: all 0.6s ease;
+    }
+
+    .circle-container:hover .circle-image {
+      transform: scale(1.1);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      width: 280px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      color: #333;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      transition: all 0.6s ease;
+      z-index: 5;
+      opacity: 0;
+    }
+
+    .slide-left {
+      left: -300px;
+      transform: translateX(-20px);
+      background-color: #b5b94a;
+    }
+
+    .slide-right {
+      right: -300px;
+      transform: translateX(20px);
+      background-color: #b5b94a;
+    }
+
+    .circle-container:hover .slide-left {
+      transform: translateX(0);
+      opacity: 1;
+      left: -320px;
+    }
+
+    .circle-container:hover .slide-right {
+      transform: translateX(0);
+      opacity: 1;
+      right: -320px;
+    }
+
+    .slide-title {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .slide-content {
+      text-align: center;
+      line-height: 1.6;
+      color: #000000;
+      font-size: 14px;
+    }
+
+    /* Feedback Section Styles (scoped to avoid conflicts) */
+    .feedback-section {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 60px 20px;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .feedback-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .feedback-container h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .feedback-container p {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .suggestion-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .suggestion-form textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e1e5eb;
+      border-radius: 10px;
+      font-size: 16px;
+      resize: none;
+      min-height: 150px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+
+    .suggestion-form textarea:focus {
+      outline: none;
+      border-color: #4a90e2;
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    }
+
+    .submit-btn {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: #3a7ac8;
+      transform: scale(1.05);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.95);
+    }
+
+    .success-message {
+      color: #28a745;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      height: 0;
+    }
+
+    .success-message.show {
+      opacity: 1;
+      transform: translateY(0);
+      height: auto;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #FFF8E7; 
+      color: #020202;
+      font-family: 'Poppins', sans-serif; /* Assuming Poppins is available; otherwise falls back */
+      margin-top: 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+      margin: 10px;
+    }
+
+    .footer-column h3 {
+      color: #080808;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #9e3d3d;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #4a2ccf; /* highlight color on hover */
+    }
+
+    /* Bottom footer */
+    .footer-bottom {
+      background-color: #849669; 
+      text-align:  center;
+      padding: 15px 10px;
+      font-size: 13px;
+      color: #050505;
+      border-top: 1px solid #ddd; /* Subtle separator */
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 5px 10px; /* Adjusted for smaller screens */
+      }
+
+      .navbar ul {
+        margin-left: 0;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .navbar ul li {
+        padding: 0 15px;
+      }
+
+      .navbar .logo img {
+        height: 45px; /* Slightly smaller on mobile */
+        width: 45px;
+      }
+
+      .homeimg img {
+        height: 400px; /* Reduce height on smaller screens */
+      }
+
+      .interactive-section {
+        padding: 40px 20px;
+        min-height: 300px;
+      }
+
+      .circle-container {
+        width: 250px;
+        height: 250px;
+      }
+      
+      .slide {
+        width: 230px;
+        padding: 20px;
+      }
+      
+      .circle-container:hover .slide-left {
+        left: -260px;
+      }
+      
+      .circle-container:hover .slide-right {
+        right: -260px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-column {
+        min-width: auto;
+        text-align: center;
+      }
+
+      .feedback-section {
+        padding: 40px 20px;
+      }
+
+      .feedback-container {
+        padding: 30px 20px;
+      }
+
+      .feedback-container h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .circle-container {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .slide {
+        width: 180px;
+        padding: 15px;
+      }
+      
+      .circle-container:hover .slide-left {
+        left: -200px;
+      }
+      
+      .circle-container:hover .slide-right {
+        right: -200px;
+      }
+      
+      .slide-title {
+        font-size: 18px;
+      }
+      
+      .slide-content {
+        font-size: 14px;
+      }
+
+      .homeimg img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="Skill Sprout logo.jpg" alt="Skill Sprout Logo"> <!-- Replace with your actual image path -->
+    </div>
+
+    <!-- Menu -->
+    <ul>
+      <li><a href="index.html"><b>Home</b></a></li>
+      <li><a href="about.html"><b>About Us</b></a></li>
+      <li><a href="gamezone.html"><b>Game Zone</b></a></li>
+      <li><a href="analytics.html"><b>Analytics</b></a></li>
+      <li><a href="help.html"><b>Help</b></a></li>
+    </ul>
+
+    <div class="login-btn">
+      <a href="login.html" ><b>Login/Sign Up</b></a>
+    </div>
+    <!-- Search Box (uncomment if needed) -->
+    <!-- <div class="search-box">
+      <input type="text" placeholder="Search...">
+    </div> -->
+  </nav>
+
+  <!-- Home Image Section -->
+  <div class="homeimg">
+    <img src="home img.jpg" alt="Home Image"> <!-- Replace with your actual image path -->
+  </div>
+
+  <!-- Interactive Circle Section 1 -->
+  <section class="interactive-section">
+    <div class="circle-container">
+      <div class="circle">
+        <img 
+          src="new1.jpg" 
+          alt="Skill Sprout Interactive Element" 
+          class="circle-image"
+        >
+      </div>
+      <div class="slide slide-left">
+        <h3 class="slide-title">Skill Development</h3>
+        <p class="slide-content">Unlock your potential with our interactive learning games designed to nurture creativity and cognitive skills in a fun, engaging way.</p>
+      </div>
+      <div class="slide slide-right">
+        <h3 class="slide-title">Progress Tracking</h3>
+        <p class="slide-content">Monitor growth and achievements with detailed analytics that help parents and educators celebrate every milestone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Circle Section 2 -->
+  <section class="interactive-section">
+    <div class="circle-container">
+      <div class="circle">
+        <img 
+          src="new2.jpg" 
+          alt="Skill Sprout Interactive Element" 
+          class="circle-image"
+        >
+      </div>
+      <div class="slide slide-left">
+        <h3 class="slide-title">Skill Development</h3>
+        <p class="slide-content">Unlock your potential with our interactive learning games designed to nurture creativity and cognitive skills in a fun, engaging way.</p>
+      </div>
+      <div class="slide slide-right">
+        <h3 class="slide-title">Progress Tracking</h3>
+        <p class="slide-content">Monitor growth and achievements with detailed analytics that help parents and educators celebrate every milestone.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Interactive Circle Section 3 -->
+  <section class="interactive-section">
+    <div class="circle-container">
+      <div class="circle">
+        <img 
+          src="new3.jpg" 
+          alt="Skill Sprout Interactive Element" 
+          class="circle-image"
+        >
+      </div>
+      <div class="slide slide-left">
+        <h3 class="slide-title">Skill Development</h3>
+        <p class="slide-content">Unlock your potential with our interactive learning games designed to nurture creativity and cognitive skills in a fun, engaging way.</p>
+      </div>
+      <div class="slide slide-right">
+        <h3 class="slide-title">Progress Tracking</h3>
+        <p class="slide-content">Monitor growth and achievements with detailed analytics that help parents and educators celebrate every milestone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="feedback-section">
+    <div class="feedback-container">
+      <h1>We Value Your Feedback</h1>
+      <p>Please share your suggestions, ideas, or feedback with us. We're always looking to improve!</p>
+      
+      <form class="suggestion-form">
+        <textarea placeholder="Type your suggestion here..."></textarea>
+        <button type="button" class="submit-btn" onclick="submitSuggestion()">✓</button>
+        <div class="success-message" id="successMessage">Suggestion recorded successfully!</div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    function submitSuggestion() {
+      const textarea = document.querySelector('textarea');
+      const successMessage = document.getElementById('successMessage');
+      
+      if (textarea.value.trim() === '') {
+        alert('Please enter a suggestion before submitting.');
+        return;
+      }
+      
+      // Show success message
+      successMessage.classList.add('show');
+      
+      // Clear the textarea after submission
+      textarea.value = '';
+      
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        successMessage.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Allow Enter key to submit (with Shift+Enter for new line)
+    document.querySelector('textarea').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitSuggestion();
+      }
+    });
+  </script>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h3>Get to Know Us</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Releases</a></li>
+          <li><a href="#">Our Mission</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect with Us</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Learning Games</a></li>
+          <li><a href="#">Progress Reports</a></li>
+          <li><a href="#">Parent Tools</a></li>
+          <li><a href="#">Help & FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Skill Sprout. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
+
